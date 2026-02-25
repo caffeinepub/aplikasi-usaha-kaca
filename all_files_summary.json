@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor implementing CRUD operations for stock sheets and cut requirements, stored in maps with auto-incrementing IDs, plus a waste calculation query that computes total area, wasted area, and waste percentage.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (stock management, cut requirements, waste calculator, cutting layout diagram) to their source files, components, and test IDs with high confidence.",
+  "frontend-file-summaries.txt": "JSON document containing one-line summaries for each frontend source file, describing their purpose and key functionality.",
+  "frontend/index.css": "Tailwind base CSS file defining OKLCH-based CSS custom properties for light and dark themes, covering background, foreground, card, sidebar, chart, and destructive color tokens.",
+  "frontend/index.html": "Minimal HTML entry point titled 'Aplikasi Usaha Kaca' that mounts the React app at the #root div via src/main.tsx.",
+  "frontend/src/App.tsx": "Sets up TanStack Router with four page routes (stock-management, cut-requirements, waste-calculator, cutting-layout) under a shared Layout, with an index redirect and a Sonner toast provider.",
+  "frontend/src/components/CuttingDiagram.tsx": "Canvas-based component that renders a 2D cutting layout by scaling the stock sheet, applying diagonal hatching for waste areas, drawing colored cut pieces via bin packing, and displaying piece labels and a legend.",
+  "frontend/src/components/Layout.tsx": "App shell component using shadcn Sidebar with navigation links to all four pages, a GlassCut Pro logo/branding header, and a sidebar trigger for collapsing.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches an ICP backend actor (authenticated or anonymous) using React Query, and invalidates all dependent queries whenever the actor changes due to identity updates.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an Internet Identity authentication context with login/logout functionality, wrapping DFINITY's AuthClient and exposing identity state and status via a React context and hook.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for all CRUD operations on stock sheets and cut requirements, delegating calls to the backend actor and invalidating relevant caches on mutations.",
+  "frontend/src/index.css": "Global stylesheet that imports fonts, sets up Tailwind, and defines light/dark CSS custom properties for an industrial slate color palette along with utility classes for glass panels and sidebar glow.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app with QueryClientProvider and InternetIdentityProvider wrapping the root App component.",
+  "frontend/src/pages/CutRequirements.tsx": "Page component for managing cut requirements per stock sheet, providing a form to add entries and an inline-editable table with delete confirmation, backed by the corresponding React Query mutation hooks.",
+  "frontend/src/pages/CuttingLayout.tsx": "Page component that renders a 2D cutting layout diagram for a selected stock sheet, showing how cut requirements are placed on the sheet using the CuttingDiagram component.",
+  "frontend/src/pages/StockManagement.tsx": "React page for managing glass stock sheets with add, inline-edit, and delete functionality, using React Query mutations and toast notifications for feedback.",
+  "frontend/src/pages/WasteCalculator.tsx": "React page that lets users select a stock sheet and displays waste calculation results (total area, used area, waste percentage) with color-coded badges and stat cards.",
+  "frontend/src/utils/binPacking.ts": "Implements a shelf-based bin packing algorithm to place labeled rectangles into a container, plus a palette of distinct colors for cut pieces.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the default theme with custom fonts, OKLCH-based semantic color tokens, border radii, box shadows, and animation keyframes for the app's industrial/glass UI theme.",
+  "project_state.json": "Tracks the project's versioned state, including a summary of the glass business management app, architectural notes, existing implemented features, and image requirements."
+}

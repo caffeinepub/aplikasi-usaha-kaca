@@ -1,0 +1,13 @@
+{
+  "frontend/src/index.css": "Global styles with industrial slate/charcoal OKLCH color palette, Inter + JetBrains Mono fonts, and custom design tokens for glass-cyan accents and waste status colors.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom font families (Inter, JetBrains Mono), glass/waste color tokens, card shadow utilities, and fade-in animation.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for stock sheets (list/add/update/delete), cut requirements (list/add/update/delete), and waste calculation, plus helper utilities for badge colors and area formatting.",
+  "frontend/src/utils/binPacking.ts": "Shelf-based greedy bin packing algorithm that places cut rectangles into a container, with a palette of distinct piece colors.",
+  "frontend/src/components/CuttingDiagram.tsx": "Canvas-based 2D cutting layout diagram that renders the stock sheet with hatching for waste areas, colored cut pieces with labels, dimension annotations, and a color legend.",
+  "frontend/src/components/Layout.tsx": "App shell with shadcn Sidebar navigation linking to all four pages, app logo/branding, and a sticky header with page title/description.",
+  "frontend/src/pages/StockManagement.tsx": "Stock sheet management page with an add form (name, width, height, quantity in mm), a data table with inline edit/delete, and confirmation dialogs.",
+  "frontend/src/pages/CutRequirements.tsx": "Cut requirements page with stock sheet selector, add form, table with inline edit/delete, and a footer row showing total required area.",
+  "frontend/src/pages/WasteCalculator.tsx": "Waste calculator page showing stat cards for raw area, used area, wasted area, and a color-coded waste percentage badge with progress bar and detailed breakdown.",
+  "frontend/src/pages/CuttingLayout.tsx": "Cutting layout visualization page with stock sheet selector that renders the CuttingDiagram component showing 2D placement of cut pieces.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup, four page routes under a shared Layout, index redirect to /stock-management, and Sonner toast provider."
+}

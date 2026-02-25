@@ -1,0 +1,138 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Glass Business Cutting & Waste Calculator App - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Build Stock Management page with form to add stock sheets and table to list, edit, and delete them",
+      "acceptanceCriteria": [
+        "A form allows entering label, width, height, and quantity for a new stock sheet.",
+        "Validation prevents submitting negative or zero dimensions.",
+        "All stock sheets are listed in a table showing label, dimensions, and quantity.",
+        "Each row has Edit and Delete action buttons that update or remove the entry."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StockManagement.tsx",
+          "operation": "create",
+          "description": "Create the Stock Management page component with a form to add new stock sheets (label, width mm, height mm, quantity) and a table displaying all existing stock sheets. Include inline edit and delete actions for each row. Use the shadcn/ui components for form inputs, buttons, and table. Call backend methods addStockSheet, listStockSheets, updateStockSheet, and deleteStockSheet. Validate that width and height are positive numbers before submission."
+        },
+        {
+          "path": "frontend/src/hooks/useStockSheets.ts",
+          "operation": "create",
+          "description": "Create a custom hook that manages stock sheet state and provides methods to fetch all stock sheets (listStockSheets), add a new stock sheet (addStockSheet), update an existing stock sheet (updateStockSheet), and delete a stock sheet (deleteStockSheet). Handle loading and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Cut Requirements page or panel to add, list, edit, and delete cut requirements for a selected stock sheet",
+      "acceptanceCriteria": [
+        "Users can select a stock sheet and add cut requirements with label, width, height, and quantity.",
+        "Cut requirements are listed with their dimensions and quantities.",
+        "Each cut requirement can be edited or deleted.",
+        "Totals for required area are shown at the bottom of the list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CutRequirements.tsx",
+          "operation": "create",
+          "description": "Create the Cut Requirements page with a stock sheet selector dropdown and a form to add cut requirements (label, width mm, height mm, quantity) for the selected sheet. Display all cut requirements for the selected sheet in a table with edit and delete actions. Show a summary row at the bottom displaying total required area (sum of width × height × quantity for all cuts). Use shadcn/ui components. Call backend methods listStockSheets, addCutRequirement, listCutRequirementsBySheet, updateCutRequirement, and deleteCutRequirement."
+        },
+        {
+          "path": "frontend/src/hooks/useCutRequirements.ts",
+          "operation": "create",
+          "description": "Create a custom hook that manages cut requirement state for a given stock sheet. Provide methods to fetch cut requirements by sheet (listCutRequirementsBySheet), add a new cut requirement (addCutRequirement), update a cut requirement (updateCutRequirement), and delete a cut requirement (deleteCutRequirement). Handle loading and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Waste Calculator results panel showing raw area, used area, wasted area, and waste percentage with color-coded badge",
+      "acceptanceCriteria": [
+        "The panel shows total raw area, used area, wasted area, and waste percentage.",
+        "Waste percentage badge is green when < 10%, yellow when 10–30%, and red when > 30%.",
+        "An over-cut warning is displayed if required area exceeds raw area.",
+        "Values update automatically when stock sheets or cut requirements are modified."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WasteCalculator.tsx",
+          "operation": "create",
+          "description": "Create the Waste Calculator page with a stock sheet selector and a results panel. When a stock sheet is selected, call the backend calculateWaste method and display total raw area (mm²), total used area (mm²), wasted area (mm²), and waste percentage. Render a color-coded badge for the waste percentage: green (< 10%), yellow (10–30%), red (> 30%). Display a warning if used area exceeds raw area. Use shadcn/ui Card and Badge components. Automatically refresh results when the selected stock sheet changes."
+        },
+        {
+          "path": "frontend/src/hooks/useWasteCalculation.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches waste calculation results for a given stock sheet ID by calling the backend calculateWaste method. Return the CalculationResult (totalSheetArea, totalCutsArea, wastedArea, wastePercentage) along with loading and error states. Include a helper function to determine the badge color based on waste percentage thresholds."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build 2D visual cutting layout diagram using canvas or SVG with simple bin-packing, showing cut pieces and wasted area",
+      "acceptanceCriteria": [
+        "The raw stock sheet is rendered as a scaled rectangle.",
+        "Each cut requirement is placed as a colored rectangle overlay with its label.",
+        "Unoccupied (wasted) area is visually distinct from cut pieces.",
+        "The diagram scales proportionally to fit within the display area.",
+        "A legend identifies each cut piece by color and label."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CuttingLayout.tsx",
+          "operation": "create",
+          "description": "Create the Cutting Layout page with a stock sheet selector. When a stock sheet is selected, fetch its dimensions and all associated cut requirements. Render the CuttingDiagram component passing the stock sheet and cut requirements. Use shadcn/ui components for the selector and page layout. Call backend methods listStockSheets and listCutRequirementsBySheet."
+        },
+        {
+          "path": "frontend/src/components/CuttingDiagram.tsx",
+          "operation": "create",
+          "description": "Create a CuttingDiagram component that receives a stock sheet and its cut requirements. Use an HTML canvas or SVG to render the stock sheet as a scaled rectangle. Implement a simple greedy bin-packing layout algorithm to place each cut requirement rectangle inside the sheet. Assign each cut piece a distinct color and render its label inside. Fill unoccupied (wasted) areas with a light gray or hatched pattern. Scale the diagram proportionally to fit the container. Include a color legend mapping each cut piece label to its color."
+        },
+        {
+          "path": "frontend/src/utils/binPacking.ts",
+          "operation": "create",
+          "description": "Create a utility module with a simple greedy bin-packing function that takes a container (width, height) and an array of rectangles (each with width, height, quantity, label). Return an array of placed rectangles with x, y coordinates. Use a basic shelf-packing or first-fit algorithm. This is used by the CuttingDiagram component to compute placement."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply a clean industrial/manufacturing visual theme with slate/charcoal palette, frosted glass accents, geometric typography, and sidebar navigation",
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette of slate/charcoal with cyan/frosted-glass accents.",
+        "A sidebar navigation links to Stock Management, Cut Requirements, Calculator, and Cutting Layout sections.",
+        "Typography is clean and geometric, appropriate for a professional tool.",
+        "No inconsistent color or layout deviations between pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update the global CSS to define the industrial/manufacturing theme: set CSS custom properties for a slate/charcoal base palette (#334155, #1e293b) with frosted-glass accents (light cyan #67e8f9, frosted whites with opacity). Apply a clean geometric sans-serif font stack (e.g., 'Inter', 'Roboto', system-ui). Ensure all shadcn/ui component color variables align with the theme."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme to include custom colors matching the industrial palette: slate/charcoal shades for backgrounds and text, cyan/frosted accents for highlights and borders. Define custom font families if needed. Ensure the theme is consistently applied to all shadcn/ui components."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component with a fixed sidebar navigation on the left and a main content area on the right. The sidebar includes navigation links to Stock Management, Cut Requirements, Waste Calculator, and Cutting Layout pages. Use the slate/charcoal background with cyan accents. Apply the industrial theme styling consistently. The Layout wraps all page content."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update the App component to use React Router and wrap all routes with the Layout component. Define routes for /stock-management (StockManagement page), /cut-requirements (CutRequirements page), /waste-calculator (WasteCalculator page), and /cutting-layout (CuttingLayout page). Set /stock-management as the default route. Ensure the industrial theme is applied globally."
+        },
+        {
+          "path": "frontend/public/assets/generated/glass-logo.dim_128x128.png",
+          "operation": "create",
+          "description": "Wire the generated minimalist glass pane icon (glass-logo.dim_128x128.png) as a static asset. Reference this image in the sidebar navigation or app header as the app logo using the workspace file path frontend/public/assets/generated/glass-logo.dim_128x128.png. Ensure the image displays with appropriate sizing and styling to match the frosted-glass industrial theme."
+        }
+      ]
+    }
+  ]
+}

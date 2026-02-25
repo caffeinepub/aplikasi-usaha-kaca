@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Glass business management app that calculates raw glass material minus required glass usage to compute waste percentage.",
+  "architectural_notes": [
+    "Glass business app: track raw glass sheets, cutting requirements, and compute waste percentage"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimalist glass pane icon with a frosted/translucent appearance and subtle geometric grid lines, suitable for app logo or favicon (glass-logo.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-stock-management-page-where-users-can-add-new-glass-stock-sheets-by-entering-label-width-mm-height-mm-and-quantity-display-all-existing-stock-sheets-in-a-table-with-edit-and-delete-actions",
+      "title": "Build a Stock Management page where users can add new glass stock sheets by entering label, width (mm), height (mm), and quantity. Display all existing stock sheets in a table with edit and delete actions.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-cut-requirements-page-or-panel-within-a-stock-sheet-detail-view-where-users-can-add-cut-requirements-for-a-selected-stock-sheet-specifying-label-width-mm-height-mm-and-quantity-display-all-cut-requirements-in-a-list-with-edit-and-delete-actions",
+      "title": "Build a Cut Requirements page (or panel within a stock sheet detail view) where users can add cut requirements for a selected stock sheet, specifying label, width (mm), height (mm), and quantity. Display all cut requirements in a list with edit and delete actions.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-waste-calculator-results-panel-that-for-a-selected-stock-sheet-and-its-cut-requirements-displays-total-raw-glass-area-mm-total-used-area-mm-wasted-area-mm-and-waste-percentage-with-a-clear-visual-indicator-e-g-color-coded-badge-green-10-yellow-10-30-red-30",
+      "title": "Build a Waste Calculator results panel that, for a selected stock sheet and its cut requirements, displays: total raw glass area (mm²), total used area (mm²), wasted area (mm²), and waste percentage — with a clear visual indicator (e.g., color-coded badge: green < 10%, yellow 10–30%, red > 30%).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-2d-visual-cutting-layout-diagram-that-renders-the-raw-glass-sheet-as-a-rectangle-and-overlays-the-cut-requirement-rectangles-each-filled-with-a-distinct-color-onto-it-using-a-simple-bin-packing-layout-remaining-wasted-space-is-shown-in-a-visually-distinct-pattern-e-g-hatched-or-light-gray-display-piece-labels-inside-each-placed-rectangle",
+      "title": "Build a 2D visual cutting layout diagram that renders the raw glass sheet as a rectangle and overlays the cut requirement rectangles (each filled with a distinct color) onto it using a simple bin-packing layout. Remaining (wasted) space is shown in a visually distinct pattern (e.g., hatched or light gray). Display piece labels inside each placed rectangle.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-professional-industrial-manufacturing-visual-theme-throughout-the-app-use-a-cool-slate-charcoal-color-palette-with-glass-like-accents-frosted-whites-light-cyan-highlights-sharp-geometric-typography-and-a-structured-dashboard-layout-with-a-sidebar-navigation-enforce-the-theme-consistently-across-all-pages",
+      "title": "Apply a clean, professional industrial/manufacturing visual theme throughout the app: use a cool slate/charcoal color palette with glass-like accents (frosted whites, light cyan highlights), sharp geometric typography, and a structured dashboard layout with a sidebar navigation. Enforce the theme consistently across all pages.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Input raw glass material dimensions/quantity",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Input required glass cuts/needs with dimensions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Calculate and display waste amount and waste percentage from raw material minus requirements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Visual representation of glass cutting layout showing used and wasted areas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create a backend data model and API for glass stock sheets: each sheet has a unique ID, label, width (mm), height (mm), and quantity. Provide endpoints to add, list, update, and delete stock sheets.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend data model and API for glass cut requirements: each cut requirement belongs to a stock sheet and has a label, required width (mm), required height (mm), and quantity needed. Provide endpoints to add, list, update, and delete cut requirements per stock sheet.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement a backend calculation function that, given a stock sheet and its associated cut requirements, computes: total raw glass area, total used area (sum of cut requirement areas × quantities), wasted area (raw minus used), and waste percentage ((wasted / raw) × 100). Return these computed values.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Aplikasi Usaha Kaca",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

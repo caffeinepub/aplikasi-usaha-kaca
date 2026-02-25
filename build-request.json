@@ -1,0 +1,175 @@
+{
+  "kind": "build_request",
+  "title": "Glass Business Cutting & Waste Calculator App",
+  "projectName": "GlassCut Pro",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and API for glass stock sheets: each sheet has a unique ID, label, width (mm), height (mm), and quantity. Provide endpoints to add, list, update, and delete stock sheets.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "kaca bahan"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A stock sheet can be created with width, height, quantity, and optional label.",
+        "All existing stock sheets can be retrieved as a list.",
+        "Individual stock sheets can be updated or deleted.",
+        "Data persists across canister upgrades."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a backend data model and API for glass cut requirements: each cut requirement belongs to a stock sheet and has a label, required width (mm), required height (mm), and quantity needed. Provide endpoints to add, list, update, and delete cut requirements per stock sheet.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "kebutuhan kaca"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A cut requirement can be created with label, width, height, and quantity linked to a specific stock sheet.",
+        "All cut requirements for a given stock sheet can be retrieved.",
+        "Cut requirements can be updated or deleted.",
+        "Data persists across canister upgrades."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a backend calculation function that, given a stock sheet and its associated cut requirements, computes: total raw glass area, total used area (sum of cut requirement areas × quantities), wasted area (raw minus used), and waste percentage ((wasted / raw) × 100). Return these computed values.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "kaca bahan di kurangi kebutuhan kaca sehingga menghasilkan wasted sekian persen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Given a stock sheet and its cut requirements, the backend returns total raw area, total used area, wasted area, and waste percentage.",
+        "Waste percentage is computed as ((raw area - used area) / raw area) × 100.",
+        "If used area exceeds raw area, the result is flagged as over-cut."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Stock Management page where users can add new glass stock sheets by entering label, width (mm), height (mm), and quantity. Display all existing stock sheets in a table with edit and delete actions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "kaca bahan"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A form allows entering label, width, height, and quantity for a new stock sheet.",
+        "Validation prevents submitting negative or zero dimensions.",
+        "All stock sheets are listed in a table showing label, dimensions, and quantity.",
+        "Each row has Edit and Delete action buttons that update or remove the entry."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Cut Requirements page (or panel within a stock sheet detail view) where users can add cut requirements for a selected stock sheet, specifying label, width (mm), height (mm), and quantity. Display all cut requirements in a list with edit and delete actions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "kebutuhan kaca"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can select a stock sheet and add cut requirements with label, width, height, and quantity.",
+        "Cut requirements are listed with their dimensions and quantities.",
+        "Each cut requirement can be edited or deleted.",
+        "Totals for required area are shown at the bottom of the list."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Waste Calculator results panel that, for a selected stock sheet and its cut requirements, displays: total raw glass area (mm²), total used area (mm²), wasted area (mm²), and waste percentage — with a clear visual indicator (e.g., color-coded badge: green < 10%, yellow 10–30%, red > 30%).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "menghasilkan wasted sekian persen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The panel shows total raw area, used area, wasted area, and waste percentage.",
+        "Waste percentage badge is green when < 10%, yellow when 10–30%, and red when > 30%.",
+        "An over-cut warning is displayed if required area exceeds raw area.",
+        "Values update automatically when stock sheets or cut requirements are modified."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build a 2D visual cutting layout diagram that renders the raw glass sheet as a rectangle and overlays the cut requirement rectangles (each filled with a distinct color) onto it using a simple bin-packing layout. Remaining (wasted) space is shown in a visually distinct pattern (e.g., hatched or light gray). Display piece labels inside each placed rectangle.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "menggambarkan kaca bahan di kurangi kebutuhan kaca"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The raw stock sheet is rendered as a scaled rectangle.",
+        "Each cut requirement is placed as a colored rectangle overlay with its label.",
+        "Unoccupied (wasted) area is visually distinct from cut pieces.",
+        "The diagram scales proportionally to fit within the display area.",
+        "A legend identifies each cut piece by color and label."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Apply a clean, professional industrial/manufacturing visual theme throughout the app: use a cool slate/charcoal color palette with glass-like accents (frosted whites, light cyan highlights), sharp geometric typography, and a structured dashboard layout with a sidebar navigation. Enforce the theme consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette of slate/charcoal with cyan/frosted-glass accents.",
+        "A sidebar navigation links to Stock Management, Cut Requirements, Calculator, and Cutting Layout sections.",
+        "Typography is clean and geometric, appropriate for a professional tool.",
+        "No inconsistent color or layout deviations between pages."
+      ]
+    }
+  ],
+  "constraints": [
+    "All glass dimensions must be entered in millimeters (mm).",
+    "The cutting layout diagram must use a client-side 2D canvas or SVG renderer — do not route image generation through the backend.",
+    "All data persistence must use the Motoko backend canister only — no external databases."
+  ],
+  "nonGoals": [
+    "Optimal bin-packing algorithms (a simple greedy layout is sufficient for the visual diagram).",
+    "Multi-user authentication or role management.",
+    "PDF or print export of cutting layouts.",
+    "Real-time collaboration or WebSocket features.",
+    "Integration with external inventory or ERP systems."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimalist glass pane icon with a frosted/translucent appearance and subtle geometric grid lines, suitable for app logo or favicon (glass-logo.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

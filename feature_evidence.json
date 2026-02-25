@@ -1,0 +1,100 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-stock-management-page-where-users-can-add-new-glass-stock-sheets-by-entering-label-width-mm-height-mm-and-quantity-display-all-existing-stock-sheets-in-a-table-with-edit-and-delete-actions",
+      "featureTitle": "Build a Stock Management page where users can add new glass stock sheets by entering label, width (mm), height (mm), and quantity. Display all existing stock sheets in a table with edit and delete actions.",
+      "files": [
+        "frontend/src/pages/StockManagement.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-cut-requirements-page-or-panel-within-a-stock-sheet-detail-view-where-users-can-add-cut-requirements-for-a-selected-stock-sheet-specifying-label-width-mm-height-mm-and-quantity-display-all-cut-requirements-in-a-list-with-edit-and-delete-actions",
+      "featureTitle": "Build a Cut Requirements page (or panel within a stock sheet detail view) where users can add cut requirements for a selected stock sheet, specifying label, width (mm), height (mm), and quantity. Display all cut requirements in a list with edit and delete actions.",
+      "files": [
+        "frontend/src/pages/CutRequirements.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-waste-calculator-results-panel-that-for-a-selected-stock-sheet-and-its-cut-requirements-displays-total-raw-glass-area-mm-total-used-area-mm-wasted-area-mm-and-waste-percentage-with-a-clear-visual-indicator-e-g-color-coded-badge-green-10-yellow-10-30-red-30",
+      "featureTitle": "Build a Waste Calculator results panel that, for a selected stock sheet and its cut requirements, displays: total raw glass area (mm²), total used area (mm²), wasted area (mm²), and waste percentage — with a clear visual indicator (e.g., color-coded badge: green < 10%, yellow 10–30%, red > 30%).",
+      "files": [
+        "frontend/src/pages/WasteCalculator.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-2d-visual-cutting-layout-diagram-that-renders-the-raw-glass-sheet-as-a-rectangle-and-overlays-the-cut-requirement-rectangles-each-filled-with-a-distinct-color-onto-it-using-a-simple-bin-packing-layout-remaining-wasted-space-is-shown-in-a-visually-distinct-pattern-e-g-hatched-or-light-gray-display-piece-labels-inside-each-placed-rectangle",
+      "featureTitle": "Build a 2D visual cutting layout diagram that renders the raw glass sheet as a rectangle and overlays the cut requirement rectangles (each filled with a distinct color) onto it using a simple bin-packing layout. Remaining (wasted) space is shown in a visually distinct pattern (e.g., hatched or light gray). Display piece labels inside each placed rectangle.",
+      "files": [
+        "frontend/src/components/CuttingDiagram.tsx",
+        "frontend/src/pages/CuttingLayout.tsx",
+        "frontend/src/utils/binPacking.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-clean-professional-industrial-manufacturing-visual-theme-throughout-the-app-use-a-cool-slate-charcoal-color-palette-with-glass-like-accents-frosted-whites-light-cyan-highlights-sharp-geometric-typography-and-a-structured-dashboard-layout-with-a-sidebar-navigation-enforce-the-theme-consistently-across-all-pages",
+      "featureTitle": "Apply a clean, professional industrial/manufacturing visual theme throughout the app: use a cool slate/charcoal color palette with glass-like accents (frosted whites, light cyan highlights), sharp geometric typography, and a structured dashboard layout with a sidebar navigation. Enforce the theme consistently across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
